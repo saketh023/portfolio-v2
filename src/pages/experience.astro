@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/shared/PageIntro.astro';
+import TimelineEntry from '../components/experience/TimelineEntry.astro';
+import { education, employment, research } from '../data/experience';
+---
+<SiteLayout title="Experience" description="Explore Saketh Vadlamudi’s software engineering experience in fintech and government, spatial computing research, and computer science education.">
+  <div class="grid gap-section">
+    <PageIntro label="Chronology" title="Experience timeline" summary="Software engineering across fintech and municipal technology, alongside academic research in spatial computing." />
+    <section aria-labelledby="employment">
+      <h2 id="employment" class="mb-gutter-lg font-display text-headline-lg">Professional experience</h2>
+      <ol class="grid gap-section">{employment.map(appointment => <TimelineEntry appointment={appointment} />)}</ol>
+    </section>
+    <section aria-labelledby="research">
+      <h2 id="research" class="mb-gutter-lg font-display text-headline-lg">Academic research</h2>
+      <ol class="grid gap-section">{research.map(appointment => <TimelineEntry appointment={appointment} />)}</ol>
+    </section>
+    <section aria-labelledby="education">
+      <h2 id="education" class="mb-gutter-lg font-display text-headline-lg">Education</h2>
+      <ul class="grid gap-gutter-lg">
+        {education.map(({ institution, title, dates }) => (
+          <li class="grid gap-gutter-md md:grid-cols-12 md:gap-gutter-xl">
+            <p class="font-mono text-mono-md tabular-nums md:col-span-4">{dates}</p>
+            <div class="border-l border-outline-variant pl-gutter-lg md:col-span-8">
+              <h3 class="font-display text-title-lg">{title}</h3>
+              <p class="mt-1 text-on-surface-variant">{institution}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>

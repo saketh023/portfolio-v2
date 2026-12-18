@@ -1,0 +1,66 @@
+@import "tailwindcss" source("../");
+@import "@fontsource-variable/mona-sans";
+@import "@fontsource-variable/commissioner";
+@import "@fontsource-variable/red-hat-mono";
+@import "./tokens.css";
+
+@layer base {
+  body {
+    background: var(--surface);
+    color: var(--on-surface);
+    font: 400 var(--text-body-md) / var(--text-body-md--line-height) var(--font-body);
+  }
+
+  a {
+    transition: color var(--state-change);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  html {
+    scroll-padding-top: 8rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-5xl px-page-margin-mobile sm:px-gutter-lg md:px-page-margin;
+  }
+
+  .action {
+    @apply inline-flex min-h-11 items-center justify-center gap-gutter-sm rounded-default border border-outline-variant bg-raised px-gutter-lg py-2 text-label-lg hover:underline;
+  }
+
+  .action-primary {
+    @apply border-primary bg-primary text-on-primary;
+  }
+}
+
+.theme-revealing::view-transition-old(root),
+.theme-revealing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-revealing::view-transition-new(root) {
+  animation: theme-reveal var(--theme-reveal) both;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-origin)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-revealing::view-transition-new(root) { animation: none; }
+}

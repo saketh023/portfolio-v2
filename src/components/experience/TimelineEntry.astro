@@ -1,0 +1,27 @@
+---
+import type { Appointment } from '../../data/experience';
+import StackList from '../shared/StackList.astro';
+
+interface Props { appointment: Appointment }
+const { dates, location, role, organization, summary, contributions, stack } = Astro.props.appointment;
+---
+<li class="grid gap-gutter-md md:grid-cols-12 md:gap-gutter-xl">
+  <div class="md:col-span-4">
+    <p class="font-mono text-mono-md tabular-nums">{dates}</p>
+    <p class="mt-1 text-body-sm text-on-surface-variant">{location}</p>
+  </div>
+  <article class="relative grid gap-gutter-md border-l border-outline-variant pl-gutter-lg pb-gutter-xl md:col-span-8">
+    <span aria-hidden="true" class="absolute -left-[5px] top-2 size-[9px] rounded-full bg-outline-variant ring-4 ring-surface"></span>
+    <div>
+      <h3 class="font-display text-headline-md">{role}</h3>
+      <p class="mt-1 font-display text-title-md">{organization}</p>
+    </div>
+    <p class="text-on-surface-variant">{summary}</p>
+    {contributions.length > 0 && (
+      <ul class="grid list-disc gap-gutter-sm pl-5 text-on-surface-variant">
+        {contributions.map(contribution => <li>{contribution}</li>)}
+      </ul>
+    )}
+    <StackList stack={stack} />
+  </article>
+</li>

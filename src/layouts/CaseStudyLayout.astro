@@ -1,0 +1,52 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { Image } from 'astro:assets';
+import ProjectFigure from '../components/work/ProjectFigure.astro';
+import StackList from '../components/shared/StackList.astro';
+import type { Project } from '../data/projects';
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const { title, summary, categories, stack, repositoryUrl, figure, screenshot } = project.data;
+---
+<SiteLayout title={title} description={summary} ogType="article">
+  <article class="mx-auto grid max-w-3xl gap-gutter-xl">
+    <a href="/projects" class="inline-flex min-h-11 w-fit items-center font-mono text-mono-sm text-accent hover:underline">← All projects</a>
+    <header class="grid gap-gutter-md border-b border-surface-container pb-gutter-xl">
+      <p class="font-mono text-mono-sm uppercase text-accent">{categories.join(' · ')}</p>
+      <h1 class="text-balance font-display text-display-md-mobile md:text-display-md">{title}</h1>
+      <p class="text-body-lg text-on-surface-variant">{summary}</p>
+      <StackList stack={stack} />
+      <a class="action w-fit" href={repositoryUrl}>View repository <span aria-hidden="true">↗</span></a>
+    </header>
+    {figure && <ProjectFigure kind={figure} />}
+    {screenshot && (
+      <figure class="grid gap-gutter-sm">
+        <Image src={screenshot.src} alt={screenshot.alt} class="h-auto max-w-full rounded-md border border-surface-container" />
+        <figcaption class="text-body-sm text-outline">{screenshot.caption}</figcaption>
+      </figure>
+    )}
+    <div class="case-copy grid max-w-prose gap-gutter-md text-body-lg text-on-surface-variant">
+      <slot />
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .case-copy :global(h2) {
+    color: var(--on-surface);
+    font: 600 var(--text-headline-md) / var(--text-headline-md--line-height) var(--font-display);
+    margin-top: var(--spacing-gutter-md);
+  }
+
+  .case-copy :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .case-copy :global(ul) {
+    list-style: disc;
+    padding-inline-start: var(--spacing-gutter-lg);
+  }
+</style>

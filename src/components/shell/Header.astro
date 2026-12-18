@@ -1,0 +1,125 @@
+---
+import { navigation } from '../../data/navigation';
+import { profile } from '../../data/profile';
+import Monogram from './Monogram.astro';
+import CommandPalette from './CommandPalette.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="sticky top-0 z-40 border-b border-surface-container bg-surface">
+  <div class="shell header-inner">
+    <a href="/" class="inline-flex min-h-14 w-fit items-center gap-gutter-sm font-display text-title-md">
+      <Monogram />{profile.name}
+    </a>
+    <button type="button" id="menu-toggle" hidden class="header-button" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="primary-nav" aria-label="Primary" class="flex flex-wrap items-center justify-between gap-x-gutter-sm text-label-lg text-outline md:gap-gutter-lg">
+      {navigation.map(({ href, label }) => (
+        <a href={href}
+          aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}
+          class="inline-flex min-h-11 items-center hover:text-on-surface aria-[current]:text-on-surface"
+        ><span>{label}</span></a>
+      ))}
+    </nav>
+    <div class="header-tools flex items-center gap-1 md:gap-gutter-sm">
+      <button type="button" id="command-trigger" hidden class="header-button gap-1 px-2.5" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="command-palette" aria-keyshortcuts="Control+K Meta+K">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="1"/><path d="m6 9 3 3-3 3m5 0h5"/></svg>
+        <kbd aria-hidden="true" class="hidden font-mono text-mono-sm md:inline"></kbd>
+      </button>
+      <button type="button" id="theme-toggle" hidden class="header-button" aria-label="Switch theme">
+        <svg data-theme-icon="light" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>
+        <svg data-theme-icon="dark" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<CommandPalette />
+
+<script>
+  import { initializeTheme } from '../../scripts/theme';
+  import { initializePalette } from '../../scripts/command-palette';
+
+  const menu = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
+  const nav = document.querySelector<HTMLElement>('#primary-nav')!;
+  const desktop = window.matchMedia('(min-width: 48rem)');
+
+  function setMenu(open: boolean, restoreFocus = false) {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.hidden = !desktop.matches && !open;
+    if (restoreFocus) menu.focus();
+  }
+
+  desktop.addEventListener('change', () => {
+    const focusInNav = nav.contains(document.activeElement);
+    if (desktop.matches && document.activeElement === menu) {
+      setMenu(false);
+      nav.querySelector('a')?.focus();
+    } else {
+      setMenu(!desktop.matches && focusInNav);
+    }
+  });
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  menu.closest('header')?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !desktop.matches && menu.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      setMenu(false, true);
+    }
+  });
+  setMenu(false);
+  menu.hidden = false;
+
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+  const command = document.querySelector<HTMLElement>('[data-command-theme]')!;
+  const changeTheme = initializeTheme(toggle, command);
+  initializePalette(
+    document.querySelector<HTMLButtonElement>('#command-trigger')!,
+    document.querySelector<HTMLDialogElement>('#command-palette')!,
+    changeTheme,
+  );
+</script>
+
+<style>
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    min-height: 4rem;
+    column-gap: var(--spacing-gutter-xs);
+  }
+
+  .header-tools { grid-area: 1 / 2; }
+  #menu-toggle { grid-area: 1 / 3; }
+  nav { grid-column: 1 / -1; }
+  nav[hidden] { display: none; }
+
+  .header-button {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-default);
+    background: var(--raised);
+  }
+
+  .header-button:hover { background: var(--nested); }
+  .header-button[hidden] { display: none; }
+  [data-theme-icon] { display: none; }
+  [data-current-theme="light"] [data-theme-icon="light"],
+  [data-current-theme="dark"] [data-theme-icon="dark"] { display: block; }
+
+  [aria-current] span {
+    padding-block: var(--spacing-gutter-xs);
+    border-bottom: 2px solid var(--accent);
+  }
+
+  @media (min-width: 48rem) {
+    .header-inner { column-gap: var(--spacing-gutter-lg); }
+    nav { grid-area: 1 / 2; }
+    .header-tools { grid-area: 1 / 3; }
+    #menu-toggle { display: none; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+interface Props { kind: 'transaction' | 'retrieval' }
+const { kind } = Astro.props;
+---
+<figure class="flex min-w-0 flex-col justify-between gap-gutter-lg rounded-sm border border-surface-container bg-surface p-gutter-md">
+  <figcaption class="font-mono text-mono-sm uppercase text-outline">
+    {kind === 'transaction' ? 'Cross-shard transaction flow' : 'Document retrieval'}
+  </figcaption>
+  {kind === 'transaction' ? (
+    <>
+      <svg viewBox="0 0 400 152" aria-hidden="true" class="w-full">
+        <g fill="none" stroke="var(--outline)">
+          <path d="M95 76h24m130 0h21V35h26m-26 41v41h26"/>
+          <rect x="2" y="54" width="93" height="44" rx="4"/>
+          <rect x="119" y="54" width="130" height="44" rx="4" stroke="var(--accent)"/>
+          <rect x="296" y="12" width="100" height="46" rx="4"/>
+          <rect x="296" y="94" width="100" height="46" rx="4"/>
+        </g>
+        <g fill="var(--on-surface)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">
+          <text x="48" y="80">Client</text><text x="184" y="80">Two-phase commit</text>
+          <text x="346" y="32">Shard A</text><text x="346" y="47">Multi-Paxos</text>
+          <text x="346" y="114">Shard B</text><text x="346" y="129">Multi-Paxos</text>
+        </g>
+      </svg>
+      <p class="text-body-sm text-on-surface-variant">Multi-Paxos replicates operations within each shard. Two-phase commit coordinates transactions across shards.</p>
+    </>
+  ) : (
+    <ol class="grid gap-gutter-sm text-body-sm">
+      <li class="rounded-sm border border-outline-variant px-3 py-2">10-K and 10-Q filings</li>
+      <li class="rounded-sm border border-outline-variant px-3 py-2">Keyword and vector search</li>
+      <li class="rounded-sm border border-outline-variant px-3 py-2">Fuse rankings and retrieve surrounding passages</li>
+      <li class="rounded-sm border border-accent px-3 py-2">Response with source citations</li>
+    </ol>
+  )}
+</figure>

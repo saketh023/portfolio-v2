@@ -1,0 +1,7 @@
+---
+interface Props { stack: string[] }
+const { stack } = Astro.props;
+---
+<ul class="flex flex-wrap gap-gutter-sm" aria-label="Technologies">
+  {stack.map(tech => <li class="rounded-default bg-surface-container px-2.5 py-1 font-mono text-mono-sm">{tech}</li>)}
+</ul>

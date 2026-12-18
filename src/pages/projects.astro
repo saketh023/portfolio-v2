@@ -1,0 +1,24 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/shared/PageIntro.astro';
+import ProjectCard from '../components/work/ProjectCard.astro';
+import ProjectFilters from '../components/work/ProjectFilters.astro';
+import { getProjects } from '../data/projects';
+import { projectCategories } from '../data/project-categories';
+
+const projects = await getProjects();
+const flagships = projects.filter(({ data }) => data.flagship);
+const archive = projects.filter(({ data }) => !data.flagship);
+const categories = projectCategories.filter(category => projects.some(({ data }) => data.categories.includes(category)));
+---
+<SiteLayout title="Projects" description="Explore Saketh Vadlamudi’s engineering projects in distributed consensus, full-stack software and AI-assisted document retrieval.">
+  <div class="grid gap-gutter-xl">
+    <PageIntro label="Archive // Systems · Full stack · Applied AI" title="Selected projects" summary="Distributed architectures, full-stack applications and tools that apply AI to document retrieval.">
+      <ProjectFilters categories={categories} total={projects.length} />
+    </PageIntro>
+    <div id="project-showcase" class="grid gap-gutter-lg md:grid-cols-2">
+      {flagships.map((project, index) => <ProjectCard project={project} variant="flagship" reverse={index % 2 === 1} />)}
+      {archive.map(project => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</SiteLayout>

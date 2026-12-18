@@ -1,0 +1,54 @@
+---
+interface Props { categories: string[]; total: number }
+const { categories, total } = Astro.props;
+---
+<div id="project-filters" hidden>
+  <div role="group" aria-label="Filter projects" class="flex flex-wrap gap-gutter-sm">
+    <button type="button" data-filter="" aria-pressed="true" class="filter-pill">All work ({total})</button>
+    {categories.map(category => (
+      <button type="button" data-filter={category} aria-pressed="false" class="filter-pill">{category}</button>
+    ))}
+  </div>
+  <p data-filter-status role="status" class="sr-only"></p>
+</div>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('#project-filters')!;
+  const buttons = [...filters.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#project-showcase [data-categories]')];
+  const status = filters.querySelector<HTMLElement>('[data-filter-status]')!;
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const category = button.dataset.filter ?? '';
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = category !== '' && !(card.dataset.categories ?? '').split('|').includes(category);
+        if (!card.hidden) visible += 1;
+      }
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      status.textContent = `Showing ${visible} of ${cards.length} projects.`;
+    });
+  }
+
+  filters.hidden = false;
+</script>
+
+<style>
+  .filter-pill {
+    min-height: 2.75rem;
+    border: 1px solid var(--outline-variant);
+    border-radius: 999px;
+    background: var(--raised);
+    padding-inline: var(--spacing-gutter-md);
+    font-size: var(--text-label-md);
+    font-weight: var(--text-label-md--font-weight);
+  }
+
+  .filter-pill:hover { text-decoration: underline; }
+  .filter-pill[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+</style>
