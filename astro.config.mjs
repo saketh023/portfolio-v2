@@ -5,6 +5,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://sakeva.tech',
   output: 'static',
-  integrations: [sitemap()],
+  redirects: {
+    '/experience': '/#experience',
+    '/projects': '/#projects',
+    '/contact': '/#contact',
+  },
+  integrations: [sitemap({
+    filter: url => !/^\/(experience|projects|contact)\/?$/.test(new URL(url).pathname),
+  })],
   vite: { plugins: [tailwindcss()] },
 });

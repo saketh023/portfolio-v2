@@ -1,18 +1,14 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Blueprint from '../components/home/Blueprint.astro';
-import ProjectCard from '../components/work/ProjectCard.astro';
-import StackList from '../components/shared/StackList.astro';
+import ExperienceSection from '../components/experience/ExperienceSection.astro';
+import ProjectsSection from '../components/work/ProjectsSection.astro';
+import ContactSection from '../components/contact/ContactSection.astro';
 import { profile } from '../data/profile';
-import { employment } from '../data/experience';
-import { technicalFocus } from '../data/skills';
-import { getProjects } from '../data/projects';
-
-const featured = (await getProjects()).slice(0, 4);
 ---
 <SiteLayout title="Home" description="Saketh Vadlamudi is a software engineer building backend services and full-stack applications, with projects in distributed systems and applied AI.">
   <div class="grid gap-section-lg">
-    <section aria-labelledby="home-title" class="grid items-center gap-gutter-xl pt-gutter-sm lg:grid-cols-12">
+    <section id="home" tabindex="-1" aria-labelledby="home-title" class="grid scroll-mt-section items-center gap-gutter-xl pt-gutter-sm lg:grid-cols-12">
       <div class="min-w-0 lg:col-span-7">
         <p class="mb-gutter-md font-mono text-mono-md uppercase text-outline">{profile.name} · {profile.role}</p>
         <h1 id="home-title" class="text-balance font-display text-display-lg-mobile md:text-display-lg">Building reliable systems and intelligent applications.</h1>
@@ -20,55 +16,20 @@ const featured = (await getProjects()).slice(0, 4);
           I’m {profile.name}, a software engineer with experience building backend services and full-stack applications in fintech and government. My projects explore distributed systems and practical uses of AI.
         </p>
         <div class="mt-gutter-lg flex flex-wrap gap-gutter-md">
-          <a href="/projects" class="action action-primary">View projects <span aria-hidden="true">→</span></a>
+          <a href="#projects" class="action action-primary">View projects <span aria-hidden="true">→</span></a>
           <a href={profile.resumeUrl} class="action">View résumé <span aria-hidden="true">↗</span></a>
         </div>
         <div class="mt-gutter-lg flex flex-wrap gap-x-gutter-lg border-t border-surface-container font-mono text-mono-sm uppercase">
           <a class="inline-flex min-h-11 items-center hover:underline" href={profile.github}>GitHub ↗</a>
           <a class="inline-flex min-h-11 items-center hover:underline" href={profile.linkedin}>LinkedIn ↗</a>
-          <a class="inline-flex min-h-11 items-center hover:underline" href="/contact">Contact →</a>
+          <a class="inline-flex min-h-11 items-center hover:underline" href="#contact">Contact →</a>
         </div>
       </div>
       <div class="min-w-0 lg:col-span-5"><Blueprint /></div>
     </section>
 
-    <section aria-labelledby="selected-work">
-      <div class="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
-        <h2 id="selected-work" class="font-display text-headline-lg">Selected projects</h2>
-        <a href="/projects" class="inline-flex min-h-11 items-center font-mono text-mono-sm text-accent hover:underline">All projects →</a>
-      </div>
-      <div class="grid gap-gutter-lg md:grid-cols-2">
-        {featured.map(project => <ProjectCard project={project} variant="preview" />)}
-      </div>
-    </section>
-
-    <section aria-labelledby="experience-preview">
-      <div class="mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
-        <h2 id="experience-preview" class="font-display text-headline-lg">Experience</h2>
-        <a href="/experience" class="inline-flex min-h-11 items-center font-mono text-mono-sm text-accent hover:underline">Full timeline →</a>
-      </div>
-      <ul class="divide-y divide-surface-container border-y border-surface-container">
-        {employment.map(({ role, organization, dates }) => (
-          <li class="grid gap-gutter-xs py-gutter-md md:grid-cols-12 md:gap-gutter-md">
-            <span class="font-mono text-mono-sm text-outline md:col-span-3">{dates}</span>
-            <span class="font-display text-title-md md:col-span-5">{role}</span>
-            <span class="text-on-surface-variant md:col-span-4 md:text-right">{organization}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section aria-labelledby="technical-focus">
-      <h2 id="technical-focus" class="mb-gutter-lg font-display text-headline-lg">Technical focus</h2>
-      <div class="grid gap-gutter-xl md:grid-cols-3">
-        {technicalFocus.map(({ title, summary, stack }) => (
-          <div class="grid content-start gap-gutter-sm border-t border-outline-variant pt-gutter-md">
-            <h3 class="font-display text-title-md">{title}</h3>
-            <p class="text-on-surface-variant">{summary}</p>
-            <StackList stack={stack} />
-          </div>
-        ))}
-      </div>
-    </section>
+    <ExperienceSection />
+    <ProjectsSection />
+    <ContactSection />
   </div>
 </SiteLayout>

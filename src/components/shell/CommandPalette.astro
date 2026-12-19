@@ -1,5 +1,7 @@
 ---
 import { navigation } from '../../data/navigation';
+
+const onHome = Astro.url.pathname === '/';
 ---
 <dialog id="command-palette" aria-labelledby="command-title" class="m-auto max-h-[min(80dvh,32rem)] w-[calc(100%-2rem)] max-w-lg overflow-auto rounded-md border border-outline-variant bg-raised p-gutter-md text-on-surface">
   <h2 id="command-title" class="mb-gutter-sm font-display text-title-md">Command palette</h2>
@@ -8,9 +10,9 @@ import { navigation } from '../../data/navigation';
     <button type="button" data-close-dialog class="action px-3 font-mono text-mono-sm">Close</button>
   </div>
   <ul class="mt-gutter-md divide-y divide-surface-container">
-    {navigation.map(({ href, label }) => (
+    {navigation.map(({ id, href, label }) => (
       <li data-command-result>
-        <a href={href} class="flex min-h-11 items-center rounded-sm px-3 hover:bg-nested focus-visible:bg-nested">Go to {label}</a>
+        <a href={onHome ? `#${id}` : href} class="flex min-h-11 items-center rounded-sm px-3 hover:bg-nested focus-visible:bg-nested">Go to {label}</a>
       </li>
     ))}
     <li data-command-result>

@@ -1,6 +1,6 @@
 ﻿# Portfolio V2
 
-Static Astro portfolio for Saketh Vadlamudi. The primary pages share a responsive Monolith layout. See [TODOS.md](TODOS.md) for implementation status.
+Static Astro portfolio for Saketh Vadlamudi. The main page brings Home, Experience, Projects and Contact together in one responsive Monolith layout. Individual case studies have shareable URLs under `/projects/[slug]`. See [TODOS.md](TODOS.md) for implementation status.
 
 ## Local development
 

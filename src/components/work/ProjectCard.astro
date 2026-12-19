@@ -3,11 +3,10 @@ import { caseStudyPath, type Project } from '../../data/projects';
 import StackList from '../shared/StackList.astro';
 import ProjectFigure from './ProjectFigure.astro';
 
-interface Props { project: Project; variant?: 'flagship' | 'archive' | 'preview'; reverse?: boolean }
+interface Props { project: Project; variant?: 'flagship' | 'archive'; reverse?: boolean }
 const { project, variant = 'archive', reverse } = Astro.props;
 const { title, summary, categories, stack, repositoryUrl, figure } = project.data;
 const flagship = variant === 'flagship' && figure;
-const Heading = variant === 'preview' ? 'h3' : 'h2';
 const caseStudy = caseStudyPath(project);
 ---
 <article data-categories={categories.join('|')} class:list={[
@@ -19,7 +18,7 @@ const caseStudy = caseStudyPath(project);
       {flagship && <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-accent"></span>}
       {flagship && 'Flagship · '}{categories[0]}
     </p>
-    <Heading class:list={['font-display', flagship ? 'text-headline-md' : 'text-title-lg']}>{title}</Heading>
+    <h3 class:list={['font-display', flagship ? 'text-headline-md' : 'text-title-lg']}>{title}</h3>
     <p class="text-body-md text-on-surface-variant">{summary}</p>
     <StackList stack={stack} />
     <div class="mt-auto flex w-full flex-wrap gap-x-gutter-md border-t border-surface-container pt-gutter-sm">

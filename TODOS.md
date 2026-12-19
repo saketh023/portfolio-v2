@@ -2,6 +2,8 @@
 
 **Next step** — Obtain separate authorization for a Vercel preview.
 
+**Current layout** — Home, Experience, Projects and Contact share one scrollable page. The three old primary URLs redirect to their sections, and case studies retain individual URLs.
+
 Follow [AGENTS.md](AGENTS.md), the [implementation plan](context/IMPLEMENTATION_PLAN.md) and [Monolith](design-reference/DESIGN.md). Work through one phase at a time. Check off completed tasks, update the next step and record verification results before moving on. Keep private notes and reference files out of the site and Git history.
 
 ## Phase 0 — Planning

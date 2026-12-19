@@ -2,7 +2,9 @@
 
 **Approved for local implementation · December 18, 2026** · Track progress in [TODOS.md](../TODOS.md).
 
-**Implementation progress** — The shared shell, four primary pages, three project case studies and planned interactions are in place. The baseline below describes the repository at planning time. See the checklist for verification results and open release inputs.
+**Implementation progress** — The shared shell, main portfolio, three project case studies and planned interactions are in place. The baseline below describes the repository at planning time. See the checklist for verification results and open release inputs.
+
+**Approved layout update** — The main portfolio now renders at `/` as Home, Experience, Projects and Contact, in that order. Shared navigation and the command palette use section anchors. The original primary URLs redirect to their corresponding sections, and project case studies retain their shareable URLs. This supersedes the separate primary page layout below.
 
 Build an independent static portfolio for Saketh Vadlamudi, Software Engineer. Keep the existing site live throughout development. Publishing, pushing, deploying and changing the domain each require explicit authorization.
 

@@ -78,6 +78,7 @@ test('mobile menu expands, returns focus on Escape and works with touch', async 
     await expect(menu).toBeFocused();
     await menu.tap();
     await nav.getByRole('link', { name: 'Projects' }).tap();
+    await expect(page).toHaveURL(/\/#projects$/);
     await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeVisible();
     await expect(nav).toBeHidden();
   } finally {
@@ -116,7 +117,10 @@ test('palette searches, contains focus, restores focus and accepts both shortcut
   await trigger.click();
   await search.fill('projects');
   await search.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeVisible();
+  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeInViewport();
+  await expect(page.locator('#projects')).toBeFocused();
+  await expect(dialog).toBeHidden();
 });
 
 test('mobile layout stays in place while the header loads', async ({ page }) => {
@@ -129,26 +133,27 @@ test('mobile layout stays in place while the header loads', async ({ page }) => 
     await headerReady;
     await route.continue();
   });
-  await page.goto('/projects', { waitUntil: 'commit' });
+  await page.goto('/#projects', { waitUntil: 'commit' });
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('#menu-toggle')).toBeHidden();
   const showcase = page.locator('#project-showcase');
-  const initialShowcaseY = (await showcase.boundingBox())?.y;
-  const initialY = (await main.boundingBox())?.y;
+  const documentTop = (element: Element) => element.getBoundingClientRect().top + scrollY;
+  const initialShowcaseY = await showcase.evaluate(documentTop);
+  const initialMainY = await main.evaluate(documentTop);
   releaseHeader();
   await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Filter projects' })).toBeVisible();
-  expect((await showcase.boundingBox())?.y).toBe(initialShowcaseY);
-  expect((await main.boundingBox())?.y).toBe(initialY);
+  expect(await showcase.evaluate(documentTop)).toBeCloseTo(initialShowcaseY, 0);
+  expect(await main.evaluate(documentTop)).toBeCloseTo(initialMainY, 0);
 });
 
 test('filters match all categories and preserve ordering and keyboard focus', async ({ page }) => {
-  await page.goto('/projects');
+  await page.goto('/#projects');
   const group = page.getByRole('group', { name: 'Filter projects' });
   const all = group.getByRole('button', { name: /All work/ });
   const fullStack = group.getByRole('button', { name: 'Full stack' });
-  const visible = page.locator('#project-showcase article:visible h2');
+  const visible = page.locator('#project-showcase article:visible h3');
   await expect(visible).toHaveCount(5);
   const initial = await visible.allTextContents();
   await fullStack.focus();
@@ -163,7 +168,7 @@ test('filters match all categories and preserve ordering and keyboard focus', as
 });
 
 test('copy email reports success and selects the address when clipboard access fails', async ({ page }) => {
-  await page.goto('/contact');
+  await page.goto('/#contact');
   await expect(page.getByRole('link', { name: 'Send email', exact: true })).toHaveAttribute('href', `mailto:${profile.email}`);
   await page.evaluate(email => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => {
@@ -171,12 +176,13 @@ test('copy email reports success and selects the address when clipboard access f
     } } });
   }, profile.email);
   const copy = page.getByRole('button', { name: 'Copy address' });
+  const copyStatus = page.locator('#contact').getByRole('status');
   await copy.click();
-  await expect(page.getByRole('status')).toHaveText('Email address copied.');
+  await expect(copyStatus).toHaveText('Email address copied.');
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('Denied'); } } });
   });
   await copy.click();
-  await expect(page.getByRole('status')).toHaveText('Could not copy automatically. Select and copy the email address.');
+  await expect(copyStatus).toHaveText('Could not copy automatically. Select and copy the email address.');
   expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(profile.email);
 });

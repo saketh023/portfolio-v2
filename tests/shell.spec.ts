@@ -10,10 +10,11 @@ for (const width of [390, 768, 1280, 1440]) {
         colorScheme,
       });
 
-      test('static navigation, typography and shell geometry', async ({ page }, info) => {
+      test('section navigation, typography and shell geometry', async ({ page }, info) => {
         const failures: string[] = [];
         page.on('requestfailed', request => failures.push(request.url()));
-        await page.goto('/');
+        const search = width === 390 ? '?source=portfolio-test' : '';
+        await page.goto(`/${search}`);
         const skip = page.getByRole('link', { name: 'Skip to content' });
         // Windows WebKit skips anchors on Tab. Check its DOM order and activation separately.
         if (info.project.name === 'webkit' && process.platform === 'win32') {
@@ -27,11 +28,17 @@ for (const width of [390, 768, 1280, 1440]) {
         await page.keyboard.press('Enter');
         await expect(page.getByRole('main')).toBeFocused();
         const nav = page.getByRole('navigation');
-        for (const { label } of navigation) {
+        const started = await page.evaluate(() => performance.timeOrigin);
+        await expect(page.locator('main > div > section[id]')).toHaveCount(navigation.length);
+        expect(await page.locator('main > div > section[id]').evaluateAll(sections => sections.map(section => section.id)))
+          .toEqual(navigation.map(({ id }) => id));
+        for (const { id, label } of navigation) {
           if (width < 768) await page.getByRole('button', { name: 'Menu', exact: true }).click();
           await nav.getByRole('link', { name: label }).click();
-          await expect(page.locator('#primary-nav [aria-current="page"]')).toHaveText(label);
-          await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+          await expect(page).toHaveURL(url => url.pathname === '/' && url.search === search && url.hash === `#${id}`);
+          await expect(page.locator('#primary-nav [aria-current="location"]')).toHaveText(label);
+          await expect(page.locator(`#${id}-title`)).toBeInViewport();
+          expect(await page.evaluate(() => performance.timeOrigin)).toBe(started);
           await expect(page.locator('body')).toHaveCSS('background-color',
             colorScheme === 'dark' ? 'rgb(19, 19, 19)' : 'rgb(249, 249, 249)');
           const metrics = await page.evaluate(async () => {
@@ -51,10 +58,11 @@ for (const width of [390, 768, 1280, 1440]) {
           if (info.project.name === 'chromium') {
             await page.screenshot({
               path: info.outputPath(`${label.toLowerCase()}.png`),
-              fullPage: width !== 1280,
             });
           }
         }
+        await page.locator('#experience').evaluate(section => section.scrollIntoView());
+        await expect(page.locator('#primary-nav [aria-current="location"]')).toHaveText('Experience');
         expect(failures).toEqual([]);
       });
     });
@@ -66,11 +74,12 @@ test.describe('progressive enhancement', () => {
   test('primary links work without scripts', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto('/');
-    for (const { label } of navigation) {
+    for (const { id, label } of navigation) {
       await page.getByRole('navigation').getByRole('link', { name: label }).click();
-      await expect(page.locator('nav [aria-current="page"]')).toHaveText(label);
+      await expect(page).toHaveURL(new RegExp(`/#${id}$`));
+      await expect(page.locator(`#${id}-title`)).toBeInViewport();
     }
-    await page.goto('/projects');
+    await page.goto('/#projects');
     await expect(page.getByRole('group', { name: 'Filter projects' })).toHaveCount(0);
     await expect(page.locator('#project-showcase article:visible')).toHaveCount(5);
   });

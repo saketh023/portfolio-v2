@@ -40,9 +40,16 @@ export function initializePalette(trigger: HTMLButtonElement, dialog: HTMLDialog
   trigger.addEventListener('click', open);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
-    if (!dialog.open) {
-      const target = opener?.isConnected && opener !== document.body ? opener : trigger;
+    if (!dialog.open && opener) {
+      const target = opener.isConnected && opener !== document.body ? opener : trigger;
       target.focus({ preventScroll: true });
+    }
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a[href]') &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      opener = null;
+      dialog.close();
     }
   });
   theme.addEventListener('click', () => {

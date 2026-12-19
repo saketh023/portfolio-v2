@@ -5,19 +5,21 @@ import Monogram from './Monogram.astro';
 import CommandPalette from './CommandPalette.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const onHome = path === '/';
 ---
 <header class="sticky top-0 z-40 border-b border-surface-container bg-surface">
   <div class="shell header-inner">
-    <a href="/" class="inline-flex min-h-14 w-fit items-center gap-gutter-sm font-display text-title-md">
+    <a href={onHome ? '#home' : '/#home'} class="inline-flex min-h-14 w-fit items-center gap-gutter-sm font-display text-title-md">
       <Monogram />{profile.name}
     </a>
     <button type="button" id="menu-toggle" data-pending class="header-button" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <nav id="primary-nav" data-menu-pending aria-label="Primary" class="flex flex-wrap items-center justify-between gap-x-gutter-sm text-label-lg text-outline md:gap-gutter-lg">
-      {navigation.map(({ href, label }) => (
-        <a href={href}
-          aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}
+      {navigation.map(({ id, href, label }) => (
+        <a href={onHome ? `#${id}` : href}
+          data-section-link={id}
+          aria-current={(onHome && id === 'home') || (path.startsWith('/projects/') && id === 'projects') ? 'location' : undefined}
           class="inline-flex min-h-11 items-center hover:text-on-surface aria-[current]:text-on-surface"
         ><span>{label}</span></a>
       ))}
@@ -61,6 +63,10 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     }
   });
   menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a[href]') &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) setMenu(false);
+  });
   menu.closest('header')?.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !desktop.matches && menu.getAttribute('aria-expanded') === 'true') {
       event.preventDefault();
@@ -70,6 +76,34 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   setMenu(false);
   delete nav.dataset.menuPending;
   delete menu.dataset.pending;
+
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+  const sections = links.flatMap(link => {
+    const target = document.getElementById(link.dataset.sectionLink ?? '');
+    return target ? [{ link, target }] : [];
+  });
+  if (sections.length > 0) {
+    let frame = 0;
+    function updateCurrentSection() {
+      frame = 0;
+      const root = document.documentElement;
+      const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) + 2;
+      const atEnd = scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2;
+      const current = atEnd ? sections.at(-1) : sections.findLast(({ target }) => target.getBoundingClientRect().top <= offset);
+      for (const { link } of sections) {
+        if (link === (current ?? sections[0]).link) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateCurrentSection);
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    scheduleUpdate();
+  }
 
   const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
   const command = document.querySelector<HTMLElement>('[data-command-theme]')!;

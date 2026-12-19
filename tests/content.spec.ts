@@ -2,11 +2,21 @@ import { expect, test } from '@playwright/test';
 import { profile } from '../src/data/profile';
 
 test('the approved résumé is linked from Home, Experience and Contact', async ({ page }) => {
-  for (const path of ['/', '/experience', '/contact']) {
-    await page.goto(path);
-    const link = page.getByRole('main').getByRole('link', { name: /résumé/i });
+  await page.goto('/');
+  for (const section of ['home', 'experience', 'contact']) {
+    const link = page.locator(`#${section}`).getByRole('link', { name: /résumé/i });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', profile.resumeUrl);
+  }
+});
+
+test('legacy primary routes open the corresponding section', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  for (const section of ['experience', 'projects', 'contact']) {
+    await page.goto(`/${section}`);
+    await expect(page).toHaveURL(new RegExp(`/#${section}$`));
+    await expect(page.locator(`#${section}-title`)).toBeInViewport();
+    expect(sitemap).not.toContain(`<loc>https://sakeva.tech/${section}/</loc>`);
   }
 });
 
@@ -23,7 +33,7 @@ for (const width of [390, 1280]) {
     const sitemap = await request.get('/sitemap-0.xml');
     expect(sitemap.ok()).toBe(true);
     const xml = await sitemap.text();
-    await page.goto('/projects');
+    await page.goto('/#projects');
 
     for (const [slug, title] of studies) {
       await page.getByRole('link', { name: `Read case study for ${title}`, exact: true }).click();
@@ -33,7 +43,7 @@ for (const width of [390, 1280]) {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
       await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-      await expect(page.locator('#primary-nav a[href="/projects"]')).toHaveAttribute('aria-current', 'location');
+      await expect(page.locator('#primary-nav a[href="/#projects"]')).toHaveAttribute('aria-current', 'location');
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       if (slug === 'event-ticketing-platform') {
         const screenshot = page.getByRole('img', { name: /Organizer landing page/ });
@@ -45,7 +55,8 @@ for (const width of [390, 1280]) {
         await page.screenshot({ path: info.outputPath(`${slug}.png`), fullPage: true });
       }
       await page.getByRole('link', { name: 'All projects', exact: false }).click();
-      await expect(page.getByRole('heading', { name: 'Selected projects', level: 1 })).toBeVisible();
+      await expect(page).toHaveURL(/\/#projects$/);
+      await expect(page.getByRole('heading', { name: 'Selected projects', level: 2 })).toBeInViewport();
     }
 
     expect(xml).not.toContain('/projects/linear-pbft-ledger/');

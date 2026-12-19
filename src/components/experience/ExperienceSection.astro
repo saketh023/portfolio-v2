@@ -1,0 +1,47 @@
+---
+import PageIntro from '../shared/PageIntro.astro';
+import StackList from '../shared/StackList.astro';
+import { technicalFocus } from '../../data/skills';
+import { profile } from '../../data/profile';
+import TimelineEntry from './TimelineEntry.astro';
+import { education, employment, research } from '../../data/experience';
+---
+<section id="experience" aria-labelledby="experience-title" tabindex="-1" class="grid gap-section border-t border-surface-container pt-section">
+  <PageIntro headingId="experience-title" label="Chronology" title="Experience timeline" summary="Software engineering across fintech and municipal technology, alongside academic research in spatial computing.">
+    <a slot="action" href={profile.resumeUrl} class="action justify-self-start">View résumé <span aria-hidden="true">↗</span></a>
+  </PageIntro>
+  <section aria-labelledby="employment">
+    <h3 id="employment" class="mb-gutter-lg font-display text-headline-lg">Professional experience</h3>
+    <ol class="grid gap-section">{employment.map(appointment => <TimelineEntry appointment={appointment} />)}</ol>
+  </section>
+  <section aria-labelledby="research">
+    <h3 id="research" class="mb-gutter-lg font-display text-headline-lg">Academic research</h3>
+    <ol class="grid gap-section">{research.map(appointment => <TimelineEntry appointment={appointment} />)}</ol>
+  </section>
+  <section aria-labelledby="education">
+    <h3 id="education" class="mb-gutter-lg font-display text-headline-lg">Education</h3>
+    <ul class="grid gap-gutter-lg">
+      {education.map(({ institution, title, dates }) => (
+        <li class="grid gap-gutter-md md:grid-cols-12 md:gap-gutter-xl">
+          <p class="font-mono text-mono-md tabular-nums md:col-span-4">{dates}</p>
+          <div class="border-l border-outline-variant pl-gutter-lg md:col-span-8">
+            <h4 class="font-display text-title-lg">{title}</h4>
+            <p class="mt-1 text-on-surface-variant">{institution}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section aria-labelledby="technical-focus">
+    <h3 id="technical-focus" class="mb-gutter-lg font-display text-headline-lg">Technical focus</h3>
+    <div class="grid gap-gutter-xl md:grid-cols-3">
+      {technicalFocus.map(({ title, summary, stack }) => (
+        <div class="grid content-start gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+          <h4 class="font-display text-title-md">{title}</h4>
+          <p class="text-on-surface-variant">{summary}</p>
+          <StackList stack={stack} />
+        </div>
+      ))}
+    </div>
+  </section>
+</section>

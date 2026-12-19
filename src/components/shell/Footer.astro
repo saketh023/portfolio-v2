@@ -1,11 +1,13 @@
 ---
 import { profile } from '../../data/profile';
+
+const contactHref = Astro.url.pathname === '/' ? '#contact' : '/#contact';
 ---
 <footer class="border-t border-surface-container">
   <div class="shell flex flex-wrap items-center justify-between gap-x-gutter-lg py-gutter-lg">
     <span class="font-mono text-mono-sm tabular-nums text-outline">© {new Date().getFullYear()} {profile.name}</span>
     <div class="flex gap-gutter-lg text-label-md text-on-surface-variant">
-      <a class="hover:underline" href="/contact">Contact</a>
+      <a class="hover:underline" href={contactHref}>Contact</a>
       <a class="hover:underline" href={profile.github}>GitHub</a>
       <a class="hover:underline" href={profile.linkedin}>LinkedIn</a>
     </div>

@@ -3,7 +3,7 @@ interface Props { email: string }
 const { email } = Astro.props;
 ---
 <div data-email-contact class="grid gap-gutter-md">
-  <h2 class="break-all font-display text-headline-md"><span data-email-address>{email}</span></h2>
+  <h3 class="break-all font-display text-headline-md"><span data-email-address>{email}</span></h3>
   <div class="flex flex-wrap gap-gutter-md">
     <a href={`mailto:${email}`} class="action action-primary">Send email</a>
     <button type="button" data-copy-email hidden class="action">Copy address</button>
