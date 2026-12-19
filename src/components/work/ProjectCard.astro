@@ -15,13 +15,16 @@ const caseStudy = caseStudyPath(project);
   { 'md:col-span-2 lg:grid-cols-2': flagship },
 ]}>
   <div class:list={['flex min-w-0 flex-col items-start gap-gutter-md', { 'lg:order-2': reverse && flagship }]}>
-    <p class="font-mono text-mono-sm uppercase text-accent">{flagship && 'Flagship · '}{categories[0]}</p>
+    <p class="flex items-center gap-gutter-sm font-mono text-mono-sm uppercase text-accent-on-raised">
+      {flagship && <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-accent"></span>}
+      {flagship && 'Flagship · '}{categories[0]}
+    </p>
     <Heading class:list={['font-display', flagship ? 'text-headline-md' : 'text-title-lg']}>{title}</Heading>
     <p class="text-body-md text-on-surface-variant">{summary}</p>
     <StackList stack={stack} />
     <div class="mt-auto flex w-full flex-wrap gap-x-gutter-md border-t border-surface-container pt-gutter-sm">
       {caseStudy && (
-        <a href={caseStudy} aria-label={`Read case study for ${title}`} class="inline-flex min-h-11 items-center text-label-md text-accent hover:underline">
+        <a href={caseStudy} aria-label={`Read case study for ${title}`} class="inline-flex min-h-11 items-center text-label-md text-accent-on-raised decoration-accent underline-offset-4 hover:underline">
           Read case study
         </a>
       )}

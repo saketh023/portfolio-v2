@@ -87,5 +87,5 @@ export function initializePalette(trigger: HTMLButtonElement, dialog: HTMLDialog
       focusOrder[next].focus();
     }
   });
-  trigger.hidden = false;
+  delete trigger.dataset.pending;
 }

@@ -1,6 +1,6 @@
 # Portfolio V2 checklist
 
-**Next step** — Phase 5, final local review. Phase 3 release inputs still need owner confirmation.
+**Next step** — Obtain separate authorization for a Vercel preview.
 
 Follow [AGENTS.md](AGENTS.md), the [implementation plan](context/IMPLEMENTATION_PLAN.md) and [Monolith](design-reference/DESIGN.md). Work through one phase at a time. Check off completed tasks, update the next step and record verification results before moving on. Keep private notes and reference files out of the site and Git history.
 
@@ -43,7 +43,8 @@ Follow [AGENTS.md](AGENTS.md), the [implementation plan](context/IMPLEMENTATION_
 
 ## Phase 3 — Verified content and case studies
 
-- [ ] Confirm public email, location, availability, work preferences, appointment dates and approved public résumé PDF. Omit unresolved claims.
+- [x] Confirm the public email and résumé link with Saketh.
+- [ ] Confirm location, availability, work preferences and appointment dates before adding those details.
 - [x] Verify public repositories against source, documentation and test definitions. Keep repository links and omit unsupported benchmark results and demo links.
 - [x] Review Distributed Transaction Processing System, Document Copilot and Event Ticketing Platform. Use Saketh’s selection of Linear PBFT Distributed Ledger as the fourth Home project.
 - [x] Curate the archive. Validate slugs, category mapping, ordering, repository URLs, screenshot paths and alt text. Derive previews and case-study links from the same records.
@@ -65,11 +66,16 @@ Follow [AGENTS.md](AGENTS.md), the [implementation plan](context/IMPLEMENTATION_
 
 ## Phase 5 — Final local review
 
-- [ ] Apply No Slop UI to the main visitor journeys. Compare matching page states with the approved references and document necessary differences.
-- [ ] Verify keyboard and screen-reader navigation, focus visibility, touch targets, 200% zoom and contrast in both themes. Check reduced motion and first paint.
-- [ ] Inspect cold mobile loads, font requests, responsive images, layout shifts, JavaScript size and console errors.
-- [ ] Check internal and external links, PDF access, metadata, sitemap and generated files. Resolve missing launch assets and remove placeholders or inactive controls.
-- [ ] **Exit** — Repeat local checks from a clean install. Record passes, fixes, remaining limitations and release readiness. Keep the live site unchanged.
+- [x] Apply No Slop UI to the main visitor journeys. Compare the four primary pages with the approved desktop captures and record differences in the ignored Phase 5 review notes.
+- [x] Verify keyboard navigation, browser accessibility trees, focus visibility, 44px header targets, reflow at widths equivalent to 200% zoom and contrast in both themes. Check reduced motion and first paint.
+- [x] Inspect cold mobile loads, fonts, images, layout shifts, JavaScript size and console errors. Correct the initial Projects layout shift and add a regression test.
+- [x] Check internal links, GitHub destinations, metadata, sitemap and generated files. Verify that unavailable actions and private reference material are absent.
+- [x] Repeat local checks in an isolated clean npm install without private references. Lint, type checks, static build and all 60 Playwright tests passed across Chromium, Firefox and WebKit.
+- [x] Verify spoken announcements using NVDA and Chrome for skip navigation, project filtering, the command palette and Contact.
+- [x] Check the LinkedIn destination. The URL matches Saketh’s public GitHub profile and reached LinkedIn’s sign-in wall in a signed-out Chrome session. Access behind sign-in remains unverified.
+- [x] Publish the owner-approved email in the local Contact page and verify the mail link plus successful and denied clipboard writes across all three browsers.
+- [x] Add the owner-approved résumé link to Home, Experience and Contact. Verified anonymous access to the Drive viewer and confirmed the download is a PDF. The final cross-browser suite passed all 63 tests.
+- [x] Recheck npm advisories and current package versions. Four moderate findings remain in Astro’s build-time SVG dependency chain. No compatible update was available on December 19, 2026.
 
 ## Phase 6 — Vercel preview
 

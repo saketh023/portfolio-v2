@@ -7,6 +7,7 @@ import { profile } from '../data/profile';
 const channels = [
   { title: 'LinkedIn', label: '/in/saketh-vadlamudi', href: profile.linkedin },
   { title: 'GitHub', label: '@saketh023', href: profile.github },
+  { title: 'Résumé', label: 'View PDF', href: profile.resumeUrl },
 ];
 ---
 <SiteLayout title="Contact" description="Connect with Saketh Vadlamudi about software engineering roles, projects and technical discussions.">
@@ -14,11 +15,10 @@ const channels = [
     <PageIntro label="Coordinates // Direct channels" title="Contact" summary="Connect with me about software engineering roles, projects or technical discussions." compact />
     <section aria-label="Direct contact channels" class="grid gap-gutter-lg md:grid-cols-12">
       <article class="grid justify-items-start gap-gutter-md rounded-md border border-surface-container bg-raised p-gutter-lg md:col-span-7">
-        <p class="font-mono text-mono-sm uppercase text-accent">Professional inquiries</p>
+        <p class="font-mono text-mono-sm uppercase text-accent-on-raised">Professional inquiries</p>
         {profile.email ? <EmailContact email={profile.email} /> : (
           <>
             <h2 class="font-display text-headline-md">Message me on LinkedIn</h2>
-            <p class="text-on-surface-variant">For role inquiries or a conversation about my work, send me a message.</p>
             <a class="action action-primary mt-auto" href={profile.linkedin}>Open LinkedIn <span aria-hidden="true">↗</span></a>
           </>
         )}
@@ -35,7 +35,7 @@ const channels = [
         </dl>
       </article>
       {channels.map(({ title, label, href }) => (
-        <a href={href} class="flex min-w-0 items-center justify-between gap-gutter-md rounded-md border border-outline-variant bg-raised p-gutter-lg hover:underline md:col-span-6">
+        <a href={href} class="flex min-w-0 items-center justify-between gap-gutter-md rounded-md border border-outline-variant bg-raised p-gutter-lg hover:underline md:col-span-4">
           <span class="min-w-0">
             <span class="block font-mono text-mono-sm uppercase text-outline">{title}</span>
             <span class="mt-1 block font-display text-title-md break-words">{label}</span>

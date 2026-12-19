@@ -1,12 +1,15 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIntro from '../components/shared/PageIntro.astro';
+import { profile } from '../data/profile';
 import TimelineEntry from '../components/experience/TimelineEntry.astro';
 import { education, employment, research } from '../data/experience';
 ---
 <SiteLayout title="Experience" description="Explore Saketh Vadlamudi’s software engineering experience in fintech and government, spatial computing research, and computer science education.">
   <div class="grid gap-section">
-    <PageIntro label="Chronology" title="Experience timeline" summary="Software engineering across fintech and municipal technology, alongside academic research in spatial computing." />
+    <PageIntro label="Chronology" title="Experience timeline" summary="Software engineering across fintech and municipal technology, alongside academic research in spatial computing.">
+      <a slot="action" href={profile.resumeUrl} class="action justify-self-start">View résumé <span aria-hidden="true">↗</span></a>
+    </PageIntro>
     <section aria-labelledby="employment">
       <h2 id="employment" class="mb-gutter-lg font-display text-headline-lg">Professional experience</h2>
       <ol class="grid gap-section">{employment.map(appointment => <TimelineEntry appointment={appointment} />)}</ol>

@@ -2,7 +2,7 @@
 interface Props { categories: string[]; total: number }
 const { categories, total } = Astro.props;
 ---
-<div id="project-filters" hidden>
+<div id="project-filters" data-pending>
   <div role="group" aria-label="Filter projects" class="flex flex-wrap gap-gutter-sm">
     <button type="button" data-filter="" aria-pressed="true" class="filter-pill">All work ({total})</button>
     {categories.map(category => (
@@ -31,10 +31,17 @@ const { categories, total } = Astro.props;
     });
   }
 
-  filters.hidden = false;
+  delete filters.dataset.pending;
 </script>
 
 <style>
+  #project-filters[data-pending] { display: none; }
+
+  :global(html[data-interactive]) #project-filters[data-pending] {
+    display: block;
+    visibility: hidden;
+  }
+
   .filter-pill {
     min-height: 2.75rem;
     border: 1px solid var(--outline-variant);

@@ -31,6 +31,7 @@
   --inverse-on-surface: light-dark(#F1F1F1, #2A2A2A);
   --inverse-primary: light-dark(#C6C6C6, #484848);
   --accent: light-dark(#C81E1E, #EF4444);
+  --accent-on-raised: light-dark(var(--accent), var(--on-surface));
   --on-accent: light-dark(#FFFFFF, #131313);
   --raised: light-dark(var(--surface-container-lowest), var(--surface-container-low));
   --nested: light-dark(var(--surface-container-low), var(--surface-container));
@@ -76,6 +77,7 @@
   --color-inverse-on-surface: var(--inverse-on-surface);
   --color-inverse-primary: var(--inverse-primary);
   --color-accent: var(--accent);
+  --color-accent-on-raised: var(--accent-on-raised);
   --color-on-accent: var(--on-accent);
   --color-raised: var(--raised);
   --color-nested: var(--nested);

@@ -21,7 +21,7 @@ const featured = (await getProjects()).slice(0, 4);
         </p>
         <div class="mt-gutter-lg flex flex-wrap gap-gutter-md">
           <a href="/projects" class="action action-primary">View projects <span aria-hidden="true">→</span></a>
-          <a href="/experience" class="action">View experience</a>
+          <a href={profile.resumeUrl} class="action">View résumé <span aria-hidden="true">↗</span></a>
         </div>
         <div class="mt-gutter-lg flex flex-wrap gap-x-gutter-lg border-t border-surface-container font-mono text-mono-sm uppercase">
           <a class="inline-flex min-h-11 items-center hover:underline" href={profile.github}>GitHub ↗</a>

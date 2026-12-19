@@ -1,4 +1,14 @@
 import { expect, test } from '@playwright/test';
+import { profile } from '../src/data/profile';
+
+test('the approved résumé is linked from Home, Experience and Contact', async ({ page }) => {
+  for (const path of ['/', '/experience', '/contact']) {
+    await page.goto(path);
+    const link = page.getByRole('main').getByRole('link', { name: /résumé/i });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', profile.resumeUrl);
+  }
+});
 
 const studies = [
   ['distributed-transaction-system', 'Distributed Transaction Processing System'],

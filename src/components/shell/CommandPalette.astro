@@ -4,7 +4,7 @@ import { navigation } from '../../data/navigation';
 <dialog id="command-palette" aria-labelledby="command-title" class="m-auto max-h-[min(80dvh,32rem)] w-[calc(100%-2rem)] max-w-lg overflow-auto rounded-md border border-outline-variant bg-raised p-gutter-md text-on-surface">
   <h2 id="command-title" class="mb-gutter-sm font-display text-title-md">Command palette</h2>
   <div class="flex gap-gutter-sm">
-    <input type="search" aria-label="Search commands" placeholder="Type a command…" class="min-h-11 min-w-0 flex-1 rounded-sm border border-outline-variant bg-surface px-3" />
+    <input type="search" aria-label="Search commands" placeholder="Type a command…" class="min-h-11 min-w-0 flex-1 rounded-sm border border-outline-variant bg-surface px-3 placeholder:text-outline" />
     <button type="button" data-close-dialog class="action px-3 font-mono text-mono-sm">Close</button>
   </div>
   <ul class="mt-gutter-md divide-y divide-surface-container">

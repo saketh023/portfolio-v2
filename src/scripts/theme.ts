@@ -82,6 +82,6 @@ export function initializeTheme(toggle: HTMLButtonElement, command: HTMLElement)
     }
   });
   toggle.addEventListener('click', () => void changeTheme());
-  toggle.hidden = false;
+  delete toggle.dataset.pending;
   return changeTheme;
 }

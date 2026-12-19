@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { initializeCopyEmail } from '../src/scripts/copy-email';
+import { profile } from '../src/data/profile';
 
 test('theme follows the system until an explicit choice and persists across history', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
@@ -119,6 +119,30 @@ test('palette searches, contains focus, restores focus and accepts both shortcut
   await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeVisible();
 });
 
+test('mobile layout stays in place while the header loads', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  // Isolate the script-induced layout change from web font swaps.
+  await page.route('**/*.woff2', route => route.abort());
+  let releaseHeader!: () => void;
+  const headerReady = new Promise<void>(resolve => { releaseHeader = resolve; });
+  await page.route('**/_astro/Header*.js', async route => {
+    await headerReady;
+    await route.continue();
+  });
+  await page.goto('/projects', { waitUntil: 'commit' });
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('#menu-toggle')).toBeHidden();
+  const showcase = page.locator('#project-showcase');
+  const initialShowcaseY = (await showcase.boundingBox())?.y;
+  const initialY = (await main.boundingBox())?.y;
+  releaseHeader();
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Filter projects' })).toBeVisible();
+  expect((await showcase.boundingBox())?.y).toBe(initialShowcaseY);
+  expect((await main.boundingBox())?.y).toBe(initialY);
+});
+
 test('filters match all categories and preserve ordering and keyboard focus', async ({ page }) => {
   await page.goto('/projects');
   const group = page.getByRole('group', { name: 'Filter projects' });
@@ -139,13 +163,13 @@ test('filters match all categories and preserve ordering and keyboard focus', as
 });
 
 test('copy email reports success and selects the address when clipboard access fails', async ({ page }) => {
-  await page.setContent('<section><span data-email-address>example@example.test</span><button data-copy-email hidden>Copy address</button><p role="status" data-copy-status></p></section>');
-  await page.locator('section').evaluate(initializeCopyEmail);
-  await page.evaluate(() => {
+  await page.goto('/contact');
+  await expect(page.getByRole('link', { name: 'Send email', exact: true })).toHaveAttribute('href', `mailto:${profile.email}`);
+  await page.evaluate(email => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => {
-      if (text !== 'example@example.test') throw new Error('Unexpected text');
+      if (text !== email) throw new Error('Unexpected text');
     } } });
-  });
+  }, profile.email);
   const copy = page.getByRole('button', { name: 'Copy address' });
   await copy.click();
   await expect(page.getByRole('status')).toHaveText('Email address copied.');
@@ -154,5 +178,5 @@ test('copy email reports success and selects the address when clipboard access f
   });
   await copy.click();
   await expect(page.getByRole('status')).toHaveText('Could not copy automatically. Select and copy the email address.');
-  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('example@example.test');
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(profile.email);
 });
