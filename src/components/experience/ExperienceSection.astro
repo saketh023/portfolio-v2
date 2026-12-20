@@ -1,30 +1,31 @@
 ---
-import PageIntro from '../shared/PageIntro.astro';
+import { Image } from 'astro:assets';
 import StackList from '../shared/StackList.astro';
 import { technicalFocus } from '../../data/skills';
-import { profile } from '../../data/profile';
+import TimelineCar from './TimelineCar.astro';
 import TimelineEntry from './TimelineEntry.astro';
-import { education, employment, research } from '../../data/experience';
+import { appointments, education } from '../../data/experience';
 ---
 <section id="experience" aria-labelledby="experience-title" tabindex="-1" class="grid gap-section border-t border-surface-container pt-section">
-  <PageIntro headingId="experience-title" label="Chronology" title="Experience timeline" summary="Software engineering across fintech and municipal technology, alongside academic research in spatial computing.">
-    <a slot="action" href={profile.resumeUrl} class="action justify-self-start">View résumé <span aria-hidden="true">↗</span></a>
-  </PageIntro>
-  <section aria-labelledby="employment">
-    <h3 id="employment" class="mb-gutter-lg font-display text-headline-lg">Professional experience</h3>
-    <ol class="grid gap-section">{employment.map(appointment => <TimelineEntry appointment={appointment} />)}</ol>
-  </section>
-  <section aria-labelledby="research">
-    <h3 id="research" class="mb-gutter-lg font-display text-headline-lg">Academic research</h3>
-    <ol class="grid gap-section">{research.map(appointment => <TimelineEntry appointment={appointment} />)}</ol>
-  </section>
+  <h2 id="experience-title" class="border-b border-surface-container pb-gutter-xl font-display text-display-md-mobile md:text-display-md">Professional Experience</h2>
+  <div class="experience-timeline grid grid-cols-1 md:grid-cols-12 md:gap-x-gutter-xl">
+    <ol class="col-span-full row-start-1 grid gap-gutter-xl" role="list">
+      {appointments.map(appointment => <TimelineEntry appointment={appointment} />)}
+    </ol>
+    <div class="timeline-rail pointer-events-none col-start-1 row-start-1 md:col-start-5" aria-hidden="true">
+      <TimelineCar />
+    </div>
+  </div>
   <section aria-labelledby="education">
     <h3 id="education" class="mb-gutter-lg font-display text-headline-lg">Education</h3>
     <ul class="grid gap-gutter-lg">
-      {education.map(({ institution, title, dates }) => (
-        <li class="grid gap-gutter-md md:grid-cols-12 md:gap-gutter-xl">
-          <p class="font-mono text-mono-md tabular-nums md:col-span-4">{dates}</p>
-          <div class="border-l border-outline-variant pl-gutter-lg md:col-span-8">
+      {education.map(({ institution, title, dates, logo }) => (
+        <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-gutter-md gap-y-gutter-sm md:grid-cols-12 md:gap-x-gutter-lg lg:gap-x-gutter-xl">
+          <div class="contents md:col-span-4 md:flex md:h-full md:justify-between md:gap-gutter-xs lg:gap-gutter-sm">
+            <p class="col-span-full font-mono text-mono-md tabular-nums">{dates}</p>
+            <Image src={logo} alt="" width={112} class="size-10 shrink-0 self-center object-contain lg:size-14" />
+          </div>
+          <div class="self-stretch border-l border-outline-variant pl-gutter-md md:col-span-8 md:pl-gutter-lg">
             <h4 class="font-display text-title-lg">{title}</h4>
             <p class="mt-1 text-on-surface-variant">{institution}</p>
           </div>
@@ -45,3 +46,23 @@ import { education, employment, research } from '../../data/experience';
     </div>
   </section>
 </section>
+
+<style>
+  .experience-timeline {
+    --timeline-offset: 0.875rem;
+    --timeline-start: 0.75rem;
+  }
+
+  .timeline-rail {
+    width: 1px;
+    margin-inline-start: var(--timeline-offset);
+    margin-block-start: var(--timeline-start);
+    background: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  }
+
+  @media (width >= 48rem) {
+    .experience-timeline {
+      --timeline-offset: 0px;
+    }
+  }
+</style>

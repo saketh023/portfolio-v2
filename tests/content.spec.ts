@@ -1,10 +1,37 @@
 import { expect, test } from '@playwright/test';
 import { profile } from '../src/data/profile';
 
-test('the approved résumé is linked from Home, Experience and Contact', async ({ page }) => {
+test('homepage exposes canonical metadata and profile structured data', async ({ page, request }) => {
+  await page.goto('/?source=seo-test#experience');
+  const title = await page.title();
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  const canonical = 'https://sakeva.tech/';
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+  await expect(page.locator('meta[name="author"]')).toHaveAttribute('content', profile.name);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
+  await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description!);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', `${canonical}social.png`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveCount(0);
+
+  const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(schema['@graph']).toEqual(expect.arrayContaining([
+    expect.objectContaining({ '@type': 'WebSite', url: canonical }),
+    expect.objectContaining({
+      '@type': 'ProfilePage',
+      mainEntity: expect.objectContaining({
+        '@type': 'Person', name: profile.name, jobTitle: profile.role, sameAs: [profile.github, profile.linkedin],
+      }),
+    }),
+  ]));
+  expect(await (await request.get('/sitemap-0.xml')).text()).toContain(`<loc>${canonical}</loc>`);
+});
+
+test('the approved résumé is linked from Home and Contact', async ({ page }) => {
   await page.goto('/');
-  for (const section of ['home', 'experience', 'contact']) {
-    const link = page.locator(`#${section}`).getByRole('link', { name: /résumé/i });
+  for (const section of ['home', 'contact']) {
+    const link = page.locator(`#${section}`).getByRole('link', { name: /r[eé]sum[eé]/i });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', profile.resumeUrl);
   }
@@ -56,7 +83,7 @@ for (const width of [390, 1280]) {
       }
       await page.getByRole('link', { name: 'All projects', exact: false }).click();
       await expect(page).toHaveURL(/\/#projects$/);
-      await expect(page.getByRole('heading', { name: 'Selected projects', level: 2 })).toBeInViewport();
+      await expect(page.locator('h2#projects-title')).toBeInViewport();
     }
 
     expect(xml).not.toContain('/projects/linear-pbft-ledger/');

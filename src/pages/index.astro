@@ -5,23 +5,62 @@ import ExperienceSection from '../components/experience/ExperienceSection.astro'
 import ProjectsSection from '../components/work/ProjectsSection.astro';
 import ContactSection from '../components/contact/ContactSection.astro';
 import { profile } from '../data/profile';
+import { education } from '../data/experience';
+import { technicalFocus } from '../data/skills';
+import { indexable, siteName, siteUrl } from '../data/site';
+
+const description = 'Saketh Vadlamudi is a software engineer with an MS in Computer Science from Stony Brook University. Explore his full-stack, distributed systems, and applied AI projects.';
+const homeUrl = new URL('/', siteUrl).href;
+const websiteId = `${homeUrl}#website`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: homeUrl,
+      name: siteName,
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${homeUrl}#profile`,
+      url: homeUrl,
+      description,
+      isPartOf: { '@id': websiteId },
+      mainEntity: {
+        '@type': 'Person',
+        '@id': `${homeUrl}#saketh-vadlamudi`,
+        name: profile.name,
+        jobTitle: profile.role,
+        url: homeUrl,
+        sameAs: [profile.github, profile.linkedin],
+        alumniOf: education.map(({ institution }) => ({ '@type': 'CollegeOrUniversity', name: institution })),
+        knowsAbout: ['Java', 'Spring Boot', 'React', 'Python', 'TypeScript', 'AI/ML', 'Distributed Systems', 'LLMs', ...technicalFocus.map(({ title }) => title)],
+      },
+    },
+  ],
+};
 ---
-<SiteLayout title="Home" description="Saketh Vadlamudi is a software engineer building backend services and full-stack applications, with projects in distributed systems and applied AI.">
+<SiteLayout title="Home" description={description}>
+  <Fragment slot="head">
+    {indexable && <meta name="google-site-verification" content="NLqbSCvYF-4kczP2xr6KqgA9G_urILqlz-s2mXRBdtw" />}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  </Fragment>
   <div class="grid gap-section-lg">
     <section id="home" tabindex="-1" aria-labelledby="home-title" class="grid scroll-mt-section items-center gap-gutter-xl pt-gutter-sm lg:grid-cols-12">
       <div class="min-w-0 lg:col-span-7">
-        <p class="mb-gutter-md font-mono text-mono-md uppercase text-outline">{profile.name} · {profile.role}</p>
+        <p class="mb-gutter-md font-mono text-mono-md uppercase text-outline">SOFTWARE ENGINEER · BACKEND · DISTRIBUTED SYSTEMS · AI ENGINEERING</p>
         <h1 id="home-title" class="text-balance font-display text-display-lg-mobile md:text-display-lg">Building reliable systems and intelligent applications.</h1>
         <p class="mt-gutter-lg text-body-lg text-on-surface-variant">
           I’m {profile.name}, a software engineer with experience building backend services and full-stack applications in fintech and government. My projects explore distributed systems and practical uses of AI.
         </p>
         <div class="mt-gutter-lg flex flex-wrap gap-gutter-md">
-          <a href="#projects" class="action action-primary">View projects <span aria-hidden="true">→</span></a>
-          <a href={profile.resumeUrl} class="action">View résumé <span aria-hidden="true">↗</span></a>
+          <a href="#projects" class="action action-primary">Projects</a>
+          <a href={profile.resumeUrl} class="action" target="_blank">View Resume</a>
         </div>
         <div class="mt-gutter-lg flex flex-wrap gap-x-gutter-lg border-t border-surface-container font-mono text-mono-sm uppercase">
-          <a class="inline-flex min-h-11 items-center hover:underline" href={profile.github}>GitHub ↗</a>
-          <a class="inline-flex min-h-11 items-center hover:underline" href={profile.linkedin}>LinkedIn ↗</a>
+          <a class="inline-flex min-h-11 items-center hover:underline" href={profile.github} target="_blank">GitHub ↗</a>
+          <a class="inline-flex min-h-11 items-center hover:underline" href={profile.linkedin} target="_blank">LinkedIn ↗</a>
           <a class="inline-flex min-h-11 items-center hover:underline" href="#contact">Contact →</a>
         </div>
       </div>

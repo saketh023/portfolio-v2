@@ -11,7 +11,7 @@ const archive = projects.filter(({ data }) => !data.flagship);
 const categories = projectCategories.filter(category => projects.some(({ data }) => data.categories.includes(category)));
 ---
 <section id="projects" aria-labelledby="projects-title" tabindex="-1" class="grid gap-gutter-xl border-t border-surface-container pt-section">
-  <PageIntro headingId="projects-title" label="Archive // Systems · Full stack · Applied AI" title="Projects" summary="Some projects which I loved to work on:">
+  <PageIntro headingId="projects-title" label="" title="Projects" summary="">
     <ProjectFilters categories={categories} total={projects.length} />
   </PageIntro>
   <div id="project-showcase" class="grid gap-gutter-lg md:grid-cols-2">

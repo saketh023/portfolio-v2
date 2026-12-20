@@ -39,4 +39,4 @@ The optional `node tests/calibrate.mjs` command needs the four local Stitch expo
 
 Only the generated `dist/` is site output. Local builds and tests require no private profile files, Stitch exports or deployment credentials.
 
-Builds default to `noindex` for preview. During the approved production cutover, set `PORTFOLIO_INDEXABLE=true` for the production build so the pages can be indexed and `robots.txt` advertises the sitemap.
+Builds default to `noindex` for preview. During the approved production cutover, set `PORTFOLIO_INDEXABLE=true` for the production build so the pages can be indexed, the homepage includes the Google Search Console verification tag, and `robots.txt` advertises the sitemap. The Search Console sitemap path is `/sitemap-index.xml`.

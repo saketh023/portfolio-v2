@@ -1,19 +1,23 @@
 ---
+import { Image } from 'astro:assets';
 import type { Appointment } from '../../data/experience';
 import StackList from '../shared/StackList.astro';
 
 interface Props { appointment: Appointment }
-const { dates, location, role, organization, summary, contributions, stack } = Astro.props.appointment;
+const { dates, location, role, organization, logo, summary, contributions, stack } = Astro.props.appointment;
 ---
-<li class="grid gap-gutter-md md:grid-cols-12 md:gap-gutter-xl">
-  <div class="md:col-span-4">
-    <p class="font-mono text-mono-md tabular-nums">{dates}</p>
-    <p class="mt-1 text-body-sm text-on-surface-variant">{location}</p>
-  </div>
-  <article class="relative grid gap-gutter-md border-l border-outline-variant pl-gutter-lg pb-gutter-xl md:col-span-8">
-    <span aria-hidden="true" class="absolute -left-[5px] top-2 size-[9px] rounded-full bg-outline-variant ring-4 ring-surface"></span>
+<li class="relative grid gap-gutter-md md:grid-cols-12 md:gap-gutter-xl">
+  <div class="flex items-start gap-gutter-md pl-10 md:col-span-4 md:justify-between md:gap-gutter-xs md:pl-0 lg:gap-gutter-md">
     <div>
-      <h4 class="font-display text-headline-md">{role}</h4>
+      <p class="font-mono text-mono-md tabular-nums">{dates}</p>
+      <p class="mt-1 text-body-sm text-on-surface-variant">{location}</p>
+    </div>
+    <Image src={logo} alt="" width={112} class="order-first size-9 shrink-0 rounded-sm object-contain md:order-last md:-me-2 lg:me-0 lg:size-14" />
+  </div>
+  <article class="grid gap-gutter-md pl-10 md:relative md:col-span-8 md:pl-gutter-lg">
+    <span aria-hidden="true" class="absolute left-[var(--timeline-offset)] top-[var(--timeline-start)] z-2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"></span>
+    <div>
+      <h3 class="font-display text-headline-md">{role}</h3>
       <p class="mt-1 font-display text-title-md">{organization}</p>
     </div>
     <p class="text-on-surface-variant">{summary}</p>

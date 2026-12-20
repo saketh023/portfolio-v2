@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/shell/Header.astro';
 import Footer from '../components/shell/Footer.astro';
 import { profile } from '../data/profile';
-import { indexable, siteUrl } from '../data/site';
+import { indexable, siteName, siteUrl } from '../data/site';
 import { themeStorageKey } from '../data/theme';
 
 interface Props { title: string; description: string; ogType?: 'website' | 'article' }
@@ -11,6 +11,7 @@ const { title, description, ogType = 'website' } = Astro.props;
 const pageTitle = title === 'Home' ? `${profile.name} — ${profile.role}` : `${title} — ${profile.name}`;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), siteUrl);
 const shareImage = new URL('/social.png', siteUrl);
+const shareImageAlt = `SV monogram and ${profile.name}, ${profile.role}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -29,18 +30,25 @@ const shareImage = new URL('/social.png', siteUrl);
     </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
     {!indexable && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={shareImage.href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SV monogram and Saketh Vadlamudi, Software Engineer" />
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage.href} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
+    <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a href="#main" class="fixed -top-24 left-2 z-50 bg-raised p-3 focus:top-2">Skip to content</a>

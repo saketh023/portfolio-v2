@@ -79,7 +79,7 @@ test('mobile menu expands, returns focus on Escape and works with touch', async 
     await menu.tap();
     await nav.getByRole('link', { name: 'Projects' }).tap();
     await expect(page).toHaveURL(/\/#projects$/);
-    await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeVisible();
+    await expect(page.locator('h2#projects-title')).toBeVisible();
     await expect(nav).toBeHidden();
   } finally {
     await context.close();
@@ -118,7 +118,7 @@ test('palette searches, contains focus, restores focus and accepts both shortcut
   await search.fill('projects');
   await search.press('Enter');
   await expect(page).toHaveURL(/\/#projects$/);
-  await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeInViewport();
+  await expect(page.locator('h2#projects-title')).toBeInViewport();
   await expect(page.locator('#projects')).toBeFocused();
   await expect(dialog).toBeHidden();
 });
