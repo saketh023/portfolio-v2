@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -10,7 +11,7 @@ export default defineConfig({
     '/projects': '/#projects',
     '/contact': '/#contact',
   },
-  integrations: [sitemap({
+  integrations: [react(), sitemap({
     filter: url => !/^\/(experience|projects|contact)\/?$/.test(new URL(url).pathname),
   })],
   vite: { plugins: [tailwindcss()] },

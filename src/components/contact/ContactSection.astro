@@ -6,7 +6,7 @@ import { profile } from '../../data/profile';
 const channels = [
   { title: 'LinkedIn', label: '/in/saketh-vadlamudi', href: profile.linkedin },
   { title: 'GitHub', label: '@saketh023', href: profile.github },
-  { title: 'Résumé', label: 'View PDF', href: profile.resumeUrl },
+  { title: 'Resume', label: 'View PDF', href: profile.resumeUrl },
 ];
 ---
 <section id="contact" aria-labelledby="contact-title" tabindex="-1" class="grid gap-section border-t border-surface-container pt-section">
@@ -17,7 +17,9 @@ const channels = [
       {profile.email ? <EmailContact email={profile.email} /> : (
         <>
           <h3 class="font-display text-headline-md">Message me on LinkedIn</h3>
-          <a class="action action-primary mt-auto" href={profile.linkedin}>Open LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="action action-primary mt-auto" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            Open LinkedIn <span aria-hidden="true">↗</span>
+          </a>
         </>
       )}
     </article>
@@ -33,7 +35,7 @@ const channels = [
       </dl>
     </article>
     {channels.map(({ title, label, href }) => (
-      <a href={href} class="flex min-w-0 items-center justify-between gap-gutter-md rounded-md border border-outline-variant bg-raised p-gutter-lg hover:underline md:col-span-4">
+      <a href={href} target="_blank" rel="noopener noreferrer" class="flex min-w-0 items-center justify-between gap-gutter-md rounded-md border border-outline-variant bg-raised p-gutter-lg hover:underline md:col-span-4">
         <span class="min-w-0">
           <span class="block font-mono text-mono-sm uppercase text-outline">{title}</span>
           <span class="mt-1 block font-display text-title-md break-words">{label}</span>
