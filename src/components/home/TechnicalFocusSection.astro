@@ -1,0 +1,17 @@
+---
+import StackList from '../shared/StackList.astro';
+import { technicalFocus } from '../../data/skills';
+---
+
+<section id="technical-focus" aria-labelledby="technical-focus-title" tabindex="-1" class="grid gap-gutter-lg border-t border-surface-container pt-section">
+  <h2 id="technical-focus-title" class="font-display text-headline-lg">Technical Focus</h2>
+  <div class="grid gap-gutter-xl md:grid-cols-3">
+    {technicalFocus.map(({ title, summary, stack }) => (
+      <div class="grid content-start gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <h3 class="font-display text-title-md">{title}</h3>
+        <p class="text-on-surface-variant">{summary}</p>
+        <StackList stack={stack} />
+      </div>
+    ))}
+  </div>
+</section>

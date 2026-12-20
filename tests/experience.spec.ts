@@ -30,7 +30,7 @@ for (const [width, colorScheme] of [[390, 'dark'], [768, 'light'], [1440, 'dark'
       const section = page.getByRole('region', { name: 'Professional Experience' });
       const timeline = section.locator('ol');
       await expect(timeline.getByRole('heading')).toHaveText([
-        'Visiting Scholar',
+        'Research Assistant',
         'Software Engineer Intern',
         'Software Engineer Intern',
         'Graduate Research Assistant',

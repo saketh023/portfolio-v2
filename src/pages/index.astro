@@ -3,6 +3,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Blueprint from '../components/home/Blueprint.astro';
 import ExperienceSection from '../components/experience/ExperienceSection.astro';
 import ProjectsSection from '../components/work/ProjectsSection.astro';
+import TechnicalFocusSection from '../components/home/TechnicalFocusSection.astro';
+import EducationSection from '../components/home/EducationSection.astro';
 import ContactSection from '../components/contact/ContactSection.astro';
 import { profile } from '../data/profile';
 import { education } from '../data/experience';
@@ -69,6 +71,8 @@ const structuredData = {
 
     <ExperienceSection />
     <ProjectsSection />
+    <TechnicalFocusSection />
+    <EducationSection />
     <ContactSection />
   </div>
 </SiteLayout>

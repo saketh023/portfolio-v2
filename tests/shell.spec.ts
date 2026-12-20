@@ -29,11 +29,15 @@ for (const width of [390, 768, 1280, 1440]) {
         await expect(page.getByRole('main')).toBeFocused();
         const nav = page.getByRole('navigation');
         const started = await page.evaluate(() => performance.timeOrigin);
-        await expect(page.locator('main > div > section[id]')).toHaveCount(navigation.length);
+        const sectionOrder = ['home', 'experience', 'projects', 'technical-focus', 'education', 'contact'];
         expect(await page.locator('main > div > section[id]').evaluateAll(sections => sections.map(section => section.id)))
-          .toEqual(navigation.map(({ id }) => id));
+          .toEqual(sectionOrder);
         for (const { id, label } of navigation) {
           if (width < 768) await page.getByRole('button', { name: 'Menu', exact: true }).click();
+          if (id === 'home') {
+            expect(await nav.getByRole('link').evaluateAll(links => links.map(link => (link as HTMLAnchorElement).hash)))
+              .toEqual(sectionOrder.map(section => `#${section}`));
+          }
           await nav.getByRole('link', { name: label }).click();
           await expect(page).toHaveURL(url => url.pathname === '/' && url.search === search && url.hash === `#${id}`);
           await expect(page.locator('#primary-nav [aria-current="location"]')).toHaveText(label);
@@ -68,6 +72,19 @@ for (const width of [390, 768, 1280, 1440]) {
     });
   }
 }
+
+test('Education and Contact keep their active links near the end of a tall viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1080 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+
+  for (const [label, id] of [['Education', 'education'], ['Contact', 'contact']]) {
+    const link = nav.getByRole('link', { name: label, exact: true });
+    await link.click();
+    await expect(page.locator(`#${id}-title`)).toBeInViewport();
+    await expect(link).toHaveAttribute('aria-current', 'location');
+  }
+});
 
 test.describe('progressive enhancement', () => {
   test.use({ javaScriptEnabled: false });

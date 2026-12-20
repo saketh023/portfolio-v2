@@ -15,7 +15,7 @@ const onHome = path === '/';
     <button type="button" id="menu-toggle" data-pending class="header-button" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <nav id="primary-nav" data-menu-pending aria-label="Primary" class="flex flex-wrap items-center justify-between gap-x-gutter-sm text-label-lg text-outline md:gap-gutter-lg">
+    <nav id="primary-nav" data-menu-pending aria-label="Primary" class="flex flex-wrap items-center justify-between gap-x-gutter-sm text-label-lg text-outline lg:gap-x-gutter-lg">
       {navigation.map(({ id, href, label }) => (
         <a href={onHome ? `#${id}` : href}
           data-section-link={id}
@@ -89,7 +89,9 @@ const onHome = path === '/';
       const root = document.documentElement;
       const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) + 2;
       const atEnd = scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2;
-      const current = atEnd ? sections.at(-1) : sections.findLast(({ target }) => target.getBoundingClientRect().top <= offset);
+      const current = atEnd
+        ? sections.find(({ target }) => location.hash === `#${target.id}` && target.getBoundingClientRect().top > offset) ?? sections.at(-1)
+        : sections.findLast(({ target }) => target.getBoundingClientRect().top <= offset);
       for (const { link } of sections) {
         if (link === (current ?? sections[0]).link) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -164,10 +166,14 @@ const onHome = path === '/';
   }
 
   @media (min-width: 48rem) {
-    .header-inner { column-gap: var(--spacing-gutter-lg); }
+    .header-inner { column-gap: var(--spacing-gutter-sm); }
     nav { grid-area: 1 / 2; }
     .header-tools { grid-area: 1 / 3; }
     #menu-toggle { display: none; }
     kbd { min-inline-size: 6ch; text-align: center; }
+  }
+
+  @media (width >= 64rem) {
+    .header-inner { column-gap: var(--spacing-gutter-lg); }
   }
 </style>

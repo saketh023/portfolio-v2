@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { education } from '../../data/experience';
+---
+
+<section id="education" aria-labelledby="education-title" tabindex="-1" class="grid gap-gutter-lg border-t border-surface-container pt-section">
+  <h2 id="education-title" class="font-display text-headline-lg">Education</h2>
+  <ul class="grid gap-gutter-lg">
+    {education.map(({ institution, title, dates, logo }) => (
+      <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-gutter-md gap-y-gutter-sm md:grid-cols-12 md:gap-x-gutter-lg lg:gap-x-gutter-xl">
+        <div class="contents md:col-span-4 md:flex md:h-full md:justify-between md:gap-gutter-xs lg:gap-gutter-sm">
+          <p class="col-span-full font-mono text-mono-md tabular-nums">{dates}</p>
+          <Image src={logo} alt="" width={112} class="size-10 shrink-0 self-center object-contain lg:size-14" />
+        </div>
+        <div class="self-stretch border-l border-outline-variant pl-gutter-md md:col-span-8 md:pl-gutter-lg">
+          <h3 class="font-display text-title-lg">{title}</h3>
+          <p class="mt-1 text-on-surface-variant">{institution}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
