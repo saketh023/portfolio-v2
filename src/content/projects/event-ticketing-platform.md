@@ -6,9 +6,9 @@ stack: [Java, Spring Boot, React, PostgreSQL]
 repositoryUrl: https://github.com/saketh023/event-ticket-platform
 order: 3
 screenshot:
-  src: ../../assets/ticketing-organizer.webp
+  src: ../../assets/event-ticket-page.png
   alt: Organizer landing page with Create an Event and Browse Events buttons
-  caption: Organizer landing page excerpt from the locally running frontend.
+  caption: Organizer landing page from the locally running frontend.
 ---
 
 ## Problem

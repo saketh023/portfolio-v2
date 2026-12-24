@@ -24,7 +24,7 @@ Each node runs as an independent gRPC server with a clear separation between net
 * **Collector Role:** Aggregates signed replica votes into a single quorum certificate and broadcasts the combined proof back to the cluster instead of having every replica broadcast to every other replica.
 * **State Machine (Ledger):** Deterministically applies committed transactions in strict sequence order once a commit certificate is verified.
 
-*(Optional: embed your architecture or message-flow diagram here)*
+![Linear PBFT message flow between a client and four replicas, showing request, pre-prepare, prepare, commit, execution, reply, and view change](../../assets/linear-pbft-diagram.png)
 
 ---
 

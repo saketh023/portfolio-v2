@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-v2",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist"
+  },
+  "previews": {}
+}
