@@ -20,11 +20,11 @@ export const appointments: Appointment[] = [
     organization: 'Stony Brook University',
     logo: stonyBrookLogo,
     role: 'Research Assistant',
-    dates: 'September 2026 - Present',
+    dates: 'September 2026 – Present',
     location: 'Stony Brook, NY',
     summary: 'Research on GPU-accelerated spatial queries and geospatial data processing.',
     contributions: [],
-    stack: ['Python', 'RAPIDS', 'cuSpatial', 'cuDF'],
+    stack: ['Python', 'RAPIDS', 'cuSpatial', 'CUDA'],
   },
   {
     organization: 'NYC Administration for Children’s Services',
@@ -37,7 +37,7 @@ export const appointments: Appointment[] = [
       'Modernized authentication for Java services using Kerberos, SPNEGO and JWT.',
       'Containerized services with Docker and automated AWS deployment workflows with Jenkins.',
     ],
-    stack: ['Java', 'Spring Boot', 'Docker', 'AWS', 'Jenkins'],
+    stack: ['Java', 'Spring Boot', 'Docker', 'AWS', 'Jenkins', 'Docker', 'CI/CD'],
   },
   {
     organization: 'NYC Administration for Children’s Services',
@@ -49,8 +49,9 @@ export const appointments: Appointment[] = [
     contributions: [
       'Introduced Redis caching with expiration and invalidation in Spring Boot services.',
       'Prototyped natural-language retrieval with the Claude API, MCP and RAG.',
+      'Built WCAG 2.1 compliant UI components with React and TypeScript.',
     ],
-    stack: ['Java', 'Spring Boot', 'Redis', 'MCP'],
+    stack: ['Java', 'Spring Boot', 'React', 'TypeScript', 'Redis', 'MCP'],
   },
   {
     organization: 'Stony Brook University',
@@ -59,8 +60,10 @@ export const appointments: Appointment[] = [
     dates: 'January 2025 – May 2025',
     location: 'Stony Brook, NY',
     summary: 'Developed GPU workflows for spatial analysis and compared them with database-based processing.',
-    contributions: ['Prepared spatial geometries and bulk-loaded datasets into IBM Db2.'],
-    stack: ['Python', 'CUDA', 'RAPIDS', 'IBM Db2'],
+    contributions: [
+      'Prepared spatial geometries and bulk-loaded datasets from IBM Db2.',
+      'Developed GPU-accelerated spatial queries with cuDF (CUDA DataFrame) and cuSpatial.'],
+    stack: ['Python', 'CUDA', 'RAPIDS', 'IBM Db2', "Geopandas", "Shapely"],
   },
   {
     organization: 'Fidelity National Information Services (FIS)',
